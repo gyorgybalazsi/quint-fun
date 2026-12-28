@@ -14,7 +14,7 @@ check spec="":
 solve *args:
     @nu scripts/solve.nu {{args}}
 
-# Choose a spec from a menu and find a shortest solution of it
+# Choose what to do, and with which spec, from menus
 pick:
     @nu scripts/pick.nu
 

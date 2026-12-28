@@ -20,7 +20,7 @@ Quint downloads the model checkers the first time they are used.
 ## Usage
 
     just                  # list the recipes
-    just pick             # choose a puzzle from a menu and solve it
+    just pick             # choose what to do, and with which spec, from menus
     just solve            # find a shortest solution of every puzzle
     just solve DieHard    # ... or of one
     just check            # check the invariants in every reachable state
