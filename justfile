@@ -14,6 +14,10 @@ check spec="":
 solve *args:
     @nu scripts/solve.nu {{args}}
 
+# Choose a spec from a menu and find a shortest solution of it
+pick:
+    @nu scripts/pick.nu
+
 # Look for a solution by random simulation, e.g. `just simulate DieHard --seed 0x1`
 simulate *args:
     @nu scripts/simulate.nu {{args}}
