@@ -7,6 +7,10 @@ module RiverCrossing {
   // Track the set of items currently on the "left" and "right" banks
   var banks: Bank -> Set[Item]
 
+  // What we just did, so that a solution shows its moves. Quint cannot join
+  // strings, so this is a list of words.
+  var lastAction: List[str]
+
   // Helper: check if a riverbank has an unguarded predator/prey pair
   pure def isSafe(bankItems: Set[Item]): bool = {
     if (bankItems.contains("farmer")) {
@@ -23,8 +27,9 @@ module RiverCrossing {
   // "Unsolved" invariant: violated when everyone reaches the right bank
   val notSolved = banks.get("right") != ALL_ITEMS
 
-  action init = {
-    banks' = Map("left" -> ALL_ITEMS, "right" -> Set())
+  action init = all {
+    banks' = Map("left" -> ALL_ITEMS, "right" -> Set()),
+    lastAction' = ["start"],
   }
 
   // Helper action to move the farmer (and optionally one passenger) src -> dst
@@ -40,6 +45,9 @@ module RiverCrossing {
       all {
         isSafe(nextFrom),
         banks' = banks.set(src, nextFrom).set(dst, nextTo),
+        lastAction' =
+          if (passenger == "farmer") ["farmer crosses alone to the", dst]
+          else ["farmer takes", passenger, "to the", dst],
       }
     }
   }
