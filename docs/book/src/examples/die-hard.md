@@ -27,6 +27,26 @@ the rest stays behind:
 {{#include ../../../../specs/DieHard.qnt:bigToSmall}}
 ```
 
+## The actions
+
+At the start both jugs are empty. Every action is possible at any time, although some of them change
+nothing, such as emptying a jug that is already empty.
+
+- **Fill the small jug** (`fillSmall`). The small jug now holds 3 gallons, whatever was in it before.
+  The big jug stays as it was.
+- **Fill the big jug** (`fillBig`). The big jug now holds 5 gallons. The small jug stays as it was.
+- **Empty the small jug** (`emptySmall`). The small jug now holds nothing. The big jug stays as it
+  was.
+- **Empty the big jug** (`emptyBig`). The big jug now holds nothing. The small jug stays as it was.
+- **Pour the small jug into the big one** (`smallToBig`). If all the water fits, the big jug holds
+  all of it and the small jug is empty. If not, the big jug is full with 5 gallons, and the rest stays
+  in the small jug.
+- **Pour the big jug into the small one** (`bigToSmall`). If all the water fits, the small jug holds
+  all of it and the big jug is empty. If not, the small jug is full with 3 gallons, and the rest stays
+  in the big jug.
+
+Only filling and emptying can change the total amount of water. Pouring just moves it.
+
 ## The solution
 
 ```text

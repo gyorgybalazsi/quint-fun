@@ -24,6 +24,38 @@ that it knows to be prepared (`tmPrepared`), and the messages (`msgs`).
 The spec describes what may happen, not what must. The TM can stop for good and leave the prepared
 RMs waiting, which is the well-known weakness of the protocol.
 
+## The actions
+
+At the start every RM is working, the TM is undecided (`TMInit`), its list of prepared RMs is empty,
+and no message has been sent. What an action does not mention below stays as it was.
+
+The TM has three actions, all of them possible only while it is undecided:
+
+- **Learn that an RM is prepared** (`tmRcvPrepared`). If that RM has sent its "prepared" message, the
+  TM adds the RM to its list.
+- **Decide to commit** (`tmCommit`). If every RM is on its list, the TM becomes committed and sends the
+  "commit" message, which is meant for all the RMs.
+- **Decide to abort** (`tmAbort`). The TM becomes aborted and sends the "abort" message to all the RMs.
+  It needs no reason, and can do this even when every RM is on its list.
+
+An RM has four actions, and each changes the state of that RM only:
+
+- **Prepare** (`rmPrepare`). An RM that is working becomes prepared, and sends its "prepared" message
+  to the TM.
+- **Choose to abort** (`rmChooseToAbort`). An RM that is working becomes aborted. It sends no message,
+  so the TM never hears about it. The TM cannot commit without this RM, and can only abort.
+- **Obey the "commit" message** (`rmRcvCommitMsg`). If the TM has sent "commit", the RM becomes
+  committed.
+- **Obey the "abort" message** (`rmRcvAbortMsg`). If the TM has sent "abort", the RM becomes aborted,
+  whether it was working or prepared.
+
+An RM that has prepared can no longer abort by itself. It has made a promise, and must wait for the
+TM's decision. The TM decides only once, so "commit" and "abort" are never both sent.
+
+The last two actions do not check the state of the RM, and they do not need to. "Commit" is sent only
+after every RM has prepared, so it never reaches one that is working or has aborted. An RM that obeys
+the same message again stays as it is.
+
 ## The messages are a message soup
 
 There is no network in this spec, no queue and no delivery. There is one set with every message ever
