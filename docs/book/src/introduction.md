@@ -25,6 +25,8 @@ read them in order.
 ## Where to start
 
 - **To run something**, start with [Getting started](guide/getting-started.md).
+- **To see why models of distributed systems have global state**, read
+  [Why the models have global state](guide/global-state.md).
 - **To see why a checker can solve puzzles**, read
   [How a checker solves a puzzle](guide/solving.md).
 - **To add an example of your own**, follow [Adding a spec](guide/adding-a-spec.md).
