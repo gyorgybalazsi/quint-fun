@@ -29,9 +29,27 @@ Committed
 {{#include ../../../../specs/Wedding.qnt:actions}}
 ```
 
-A participant commits only when everyone is prepared or already committed, and backs out only while
-nobody has committed. Both look at the state of all the others at once, which no real participant
-could do. The [two-phase commit](two-phase-commit.md) spec removes that shortcut.
+## The actions
+
+At the start everyone is unsure. Each action is taken by one participant and changes the state of that
+participant only.
+
+- **Get prepared** (`prepare`). A participant who is unsure becomes prepared. It does not matter what
+  the others are doing.
+- **Commit** (`commit`). A participant who is prepared becomes committed, but only if every participant
+  is prepared or already committed. One person who is unsure or has backed out is enough to prevent it.
+- **Back out** (`abort`). A participant who is unsure or prepared becomes aborted, but only while
+  nobody has committed. So being prepared is not yet a promise.
+- **The wedding is over** (`over`). Once everyone has committed, or everyone has backed out, nothing
+  changes any more. This step is there only so that the checker does not take the end of the wedding
+  for a deadlock.
+
+Nobody ever leaves the committed or the aborted state. The first participant to commit or to back out
+therefore settles the outcome. After the first commitment nobody can back out, and after the first
+refusal nobody can commit.
+
+`commit` and `abort` look at the state of all the others at once, which no real participant could do.
+The [two-phase commit](two-phase-commit.md) spec removes that shortcut.
 
 ## What is checked
 

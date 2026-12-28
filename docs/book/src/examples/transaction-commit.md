@@ -25,6 +25,23 @@ the heart of the spec:
 As in the wedding, an RM sees the state of all the others directly. That makes this a description of
 the goal, not of a protocol.
 
+## The actions
+
+At the start every RM is working. Each action is taken by one RM and changes the state of that RM only.
+
+- **Prepare** (`prepare`). An RM that is working becomes prepared, whatever the others are doing. It
+  has finished its part and is ready to commit.
+- **Commit** (`decideCommit`). An RM that is prepared becomes committed, but only if every RM is
+  prepared or already committed.
+- **Abort** (`decideAbort`). An RM that is working or prepared becomes aborted, but only while no RM
+  has committed.
+- **The transaction is over** (`finished`). Once all the RMs have committed, or all have aborted,
+  nothing changes any more. This step is there only so that the checker does not take the end of the
+  transaction for a deadlock.
+
+Committed and aborted are final. Once one RM has committed, all the others are prepared or committed,
+and committing is all that is left for them. Once one RM has aborted, no other RM can commit.
+
 ## A run in which everyone commits
 
 ```text

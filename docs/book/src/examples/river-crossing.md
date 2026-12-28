@@ -26,6 +26,20 @@ alone. The move is allowed only if it leaves a safe bank behind:
 {{#include ../../../../specs/RiverCrossing.qnt:crossRiver}}
 ```
 
+## The actions
+
+At the start everyone is on the left bank. There is one action, crossing the river (`crossRiver`),
+and it works in both directions. It can happen in two ways:
+
+- **The farmer takes a passenger.** The passenger must be on the same bank as the farmer. Both of them
+  leave that bank and are now on the other one.
+- **The farmer crosses alone.** Only the farmer changes banks.
+
+Either way, the crossing can happen only if nobody gets eaten on the bank that the farmer leaves: the
+wolf and the goat must not stay there together, nor the goat and the cabbage. The bank where the
+farmer arrives needs no such condition, because the farmer is there to watch. Everyone who is not in
+the boat stays where they are.
+
 ## The solution
 
 ```text
