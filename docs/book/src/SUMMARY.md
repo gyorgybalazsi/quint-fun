@@ -5,6 +5,7 @@
 # Guide
 
 - [Getting started](guide/getting-started.md)
+- [Why the models have global state](guide/global-state.md)
 - [How a checker solves a puzzle](guide/solving.md)
 - [Adding a spec](guide/adding-a-spec.md)
 
