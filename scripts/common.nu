@@ -1,0 +1,102 @@
+# Helpers shared by the scripts that run Quint.
+
+const ROOT = path self ..
+
+# The specs to work on: the named one, or all of them.
+export def select-specs [name?: string]: nothing -> table {
+    let specs = open ($ROOT | path join specs specs.nuon)
+        | transpose name config
+        | each {|s| {
+            name: $s.name
+            file: ($ROOT | path join specs $"($s.name).qnt")
+            invariants: ($s.config.invariants? | default [])
+            goal: $s.config.goal?
+        } }
+    if ($name | is-empty) { return $specs }
+    let found = $specs | where name == $name
+    if ($found | is-empty) {
+        fail $"Unknown spec '($name)'. Known specs: ($specs.name | str join ', ')"
+    }
+    $found
+}
+
+# The specs that have a solution to look for.
+export def select-puzzles [name?: string]: nothing -> table {
+    let puzzles = select-specs $name | where goal != null
+    if ($puzzles | is-empty) { fail "No goal to solve for: see specs/specs.nuon" }
+    $puzzles
+}
+
+export def fail [message: string] {
+    print --stderr $"(ansi red)($message)(ansi reset)"
+    exit 1
+}
+
+# Run Quint from the repo root and capture its output.
+export def --wrapped run-quint [...args: string]: nothing -> record {
+    cd $ROOT
+    ^quint ...$args | complete
+}
+
+# Run Quint so that it writes a counterexample trace, and return its states,
+# or null if there is no counterexample. Any other failure ends the script.
+export def --wrapped find-counterexample [...args: string] {
+    let itf = mktemp --tmpdir --suffix .itf.json
+    rm $itf
+    let result = run-quint ...$args --out-itf $itf
+    # `quint run` also writes a trace when nothing was violated.
+    let states = if $result.exit_code != 0 and ($itf | path exists) {
+        open --raw $itf | from json | get states
+    }
+    rm --force $itf
+    if $result.exit_code != 0 and $states == null {
+        print $result.stdout
+        fail $result.stderr
+    }
+    $states
+}
+
+# Turn the states of an ITF trace into a table with one row per state.
+# https://apalache-mc.org/docs/adr/015adr-trace.html
+export def trace-table []: list -> table {
+    $in | each {|state|
+        $state
+        | reject --optional "#meta" "mbt::nondetPicks"
+        | transpose name value
+        | each {|var|
+            if $var.name == "mbt::actionTaken" {
+                [{ name: action, value: $var.value }]
+            } else if ("#map" in (columns-of $var.value)) {
+                # One column per key reads better than a whole map in a cell.
+                $var.value | get "#map" | each {|kv|
+                    { name: $"($var.name)[(show $kv.0)]", value: (show $kv.1) }
+                }
+            } else {
+                [{ name: $var.name, value: (show $var.value) }]
+            }
+        }
+        | flatten
+        | reduce --fold {} {|cell, row| $row | insert $cell.name $cell.value }
+        | move --first ...(if "mbt::actionTaken" in $state { [action] } else { [] })
+    }
+}
+
+def columns-of [value: any]: nothing -> list<string> {
+    if ($value | describe) starts-with "record" { $value | columns } else { [] }
+}
+
+# Render one ITF value as text.
+def show [value: any]: nothing -> string {
+    let type = $value | describe
+    if ($type starts-with "list") or ($type starts-with "table") {
+        return $"[($value | each {|v| show $v } | str join ', ')]"
+    }
+    if not ($type starts-with "record") { return ($value | into string) }
+    match ($value | columns | first) {
+        "#bigint" => ($value | get "#bigint")
+        "#set" => $"{($value | get '#set' | each {|v| show $v } | sort | str join ', ')}"
+        "#tup" => $"\(($value | get '#tup' | each {|v| show $v } | str join ', '))"
+        "#map" => $"{($value | get '#map' | each {|kv| $'(show $kv.0): (show $kv.1)' } | str join ', ')}"
+        _ => $"{($value | transpose k v | each {|f| $'($f.k): (show $f.v)' } | str join ', ')}"
+    }
+}

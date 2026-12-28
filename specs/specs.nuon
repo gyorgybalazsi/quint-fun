@@ -1,0 +1,8 @@
+# One entry per spec. The key is both the module name and the file name.
+#   invariants: must hold in every reachable state          (just check)
+#   goal:       "not solved yet" invariant, whose violation
+#               is the solution; leave it out if none       (just solve)
+{
+  DieHard: { invariants: [typeOK], goal: notSolved }
+  RiverCrossing: { invariants: [alwaysSafe], goal: notSolved }
+}
