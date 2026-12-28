@@ -74,7 +74,11 @@ export def trace-table []: list -> table {
         $state
         | reject --optional "#meta" "mbt::nondetPicks"
         | transpose name value
-        | each {|var|
+        | each {|raw|
+            # A variable of an instantiated module is named Main::Module::var.
+            let var = if $raw.name == "mbt::actionTaken" { $raw } else {
+                $raw | update name { split row "::" | last }
+            }
             if $var.name == "mbt::actionTaken" {
                 [{ name: action, value: $var.value }]
             } else if ("#map" in (columns-of $var.value)) {
@@ -103,6 +107,12 @@ def show [value: any]: nothing -> string {
         return $"[($value | each {|v| show $v } | str join ', ')]"
     }
     if not ($type starts-with "record") { return ($value | into string) }
+    # A variant of a sum type, such as Prepared or Some(3)
+    if ($value | columns | sort) == [tag value] {
+        let payload = show $value.value
+        # Apalache and the simulator encode "no payload" differently.
+        return (if $payload in ["{tag: UNIT}" "UNIT" "()"] { $value.tag } else { $"($value.tag)\(($payload))" })
+    }
     match ($value | columns | first) {
         "#bigint" => ($value | get "#bigint")
         "#set" => $"{($value | get '#set' | each {|v| show $v } | sort | str join ', ')}"

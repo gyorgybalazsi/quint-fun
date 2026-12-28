@@ -7,6 +7,7 @@ them, specified in [Quint](https://quint-lang.org).
 | --- | --- | --- |
 | [DieHard](specs/DieHard.qnt) | Measure 4 gallons with a 3 and a 5 gallon jug | 6 steps |
 | [RiverCrossing](specs/RiverCrossing.qnt) | Ferry the wolf, the goat and the cabbage across | 7 crossings |
+| [Wedding](specs/Wedding.qnt) | Get everyone to agree on being married, or on calling it off (Lamport's introduction to transaction commit) | 4 steps to marry, 2 to call it off |
 
 ## Setup
 
