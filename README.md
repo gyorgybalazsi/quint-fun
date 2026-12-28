@@ -52,9 +52,10 @@ are used.
     │ 6 │ pour big into small │ 4   │ 3     │
     ╰───┴─────────────────────┴─────┴───────╯
 
-A spec can have several goals: `Wedding`, `TCommit` and `TwoPhase` print one run
-in which everyone commits and one in which everyone aborts. `ModernWedding`, the
-wedding with seven participants, is only checked, because solving it takes too long.
+`Wedding`, `TCommit` and `TwoPhase` are not puzzles. For them, `solve` finds a
+shortest run to each possible ending: everyone commits, or everyone aborts.
+`ModernWedding`, the wedding with seven participants, is only checked, because
+the search takes too long.
 
 ## Adding a spec
 
@@ -64,7 +65,8 @@ wedding with seven participants, is only checked, because solving it takes too l
    holds several modules, add one entry per module and set `file`.
 3. For a puzzle, also add `goals`: invariants such as `notSolved` that say the
    puzzle is not solved yet, so that the model checker's counterexample is a
-   solution.
+   solution. If the spec is not a puzzle, describe in `endings` what such a run
+   ends with, as for `Wedding`.
 4. To show what is done in each step, add a `var lastAction` that every action
    sets, either to a string or to a list of words. If another spec implements this
    one, keep `lastAction` in a module of its own, as in [TCommit](specs/TCommit.qnt).

@@ -12,6 +12,7 @@ export def select-specs [name?: string]: nothing -> table {
             invariants: ($s.config.invariants? | default [])
             temporal: ($s.config.temporal? | default [])
             goals: ($s.config.goals? | default [])
+            endings: ($s.config.endings? | default {})
         } }
     if ($name | is-empty) { return $specs }
     let found = $specs | where name == $name
@@ -23,14 +24,29 @@ export def select-specs [name?: string]: nothing -> table {
 
 # The solutions to look for, one row per spec and goal. Naming a goal, which can
 # be any invariant of the module, replaces the goals listed in specs.nuon.
+# `ending` says what a run that violates the goal ends with, or is null for a puzzle.
 export def select-puzzles [name?: string, goal?: string]: nothing -> table {
     if $goal != null and ($name | is-empty) { fail "--goal needs a spec name" }
     let puzzles = select-specs $name
         | update goals {|s| if $goal == null { $s.goals } else { [$goal] } }
         | flatten goals
         | rename --column { goals: goal }
+        | insert ending {|p| $p.endings | get --optional $p.goal }
+        | reject endings
     if ($puzzles | is-empty) { fail "No goal to solve for: see specs/specs.nuon" }
     $puzzles
+}
+
+# Print the run that was found for a row of select-puzzles.
+export def print-solution [puzzle: record, states: list] {
+    let steps = ($states | length) - 1
+    let outcome = if $puzzle.ending == null {
+        $"solved in ($steps) steps"
+    } else {
+        $"can reach this ending in ($steps) steps: ($puzzle.ending)"
+    }
+    print $"(ansi green)✓(ansi reset) ($puzzle.name) ($outcome)"
+    print ($states | trace-table)
 }
 
 export def fail [message: string] {
