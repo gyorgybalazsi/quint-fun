@@ -39,12 +39,16 @@ module TwoPhaseSpec {
   // late or more than once. A lost message is one that nobody ever receives.
   var msgs: Set[Message]
 
+  // What just happened, as a list of words, so that a run shows its steps
+  var lastAction: List[str]
+
   // TPInit
   action init = all {
     TC::rmState' = RM.mapBy(_ => TC::Working),
     tmState' = TMInit,
     tmPrepared' = Set(),
     msgs' = Set(),
+    lastAction' = ["start"],
   }
 
   // The TM learns that an RM is prepared: TMRcvPrepared(rm)
@@ -55,6 +59,7 @@ module TwoPhaseSpec {
     TC::rmState' = TC::rmState,
     tmState' = tmState,
     msgs' = msgs,
+    lastAction' = ["TM learns that", rm, "is prepared"],
   }
 
   // The TM commits the transaction, once every RM is prepared: TMCommit
@@ -65,6 +70,7 @@ module TwoPhaseSpec {
     msgs' = msgs.union(Set(CommitMsg)),
     TC::rmState' = TC::rmState,
     tmPrepared' = tmPrepared,
+    lastAction' = ["TM decides to commit"],
   }
 
   // The TM spontaneously aborts the transaction: TMAbort
@@ -74,6 +80,7 @@ module TwoPhaseSpec {
     msgs' = msgs.union(Set(AbortMsg)),
     TC::rmState' = TC::rmState,
     tmPrepared' = tmPrepared,
+    lastAction' = ["TM decides to abort"],
   }
 
   // An RM prepares, and tells the TM: RMPrepare(rm)
@@ -83,6 +90,7 @@ module TwoPhaseSpec {
     msgs' = msgs.union(Set(PreparedMsg(rm))),
     tmState' = tmState,
     tmPrepared' = tmPrepared,
+    lastAction' = [rm, "prepares"],
   }
 
   // An RM that is not prepared yet spontaneously aborts: RMChooseToAbort(rm)
@@ -92,6 +100,7 @@ module TwoPhaseSpec {
     tmState' = tmState,
     tmPrepared' = tmPrepared,
     msgs' = msgs,
+    lastAction' = [rm, "chooses to abort"],
   }
 
   // The TM tells an RM to commit: RMRcvCommitMsg(rm)
@@ -101,6 +110,7 @@ module TwoPhaseSpec {
     tmState' = tmState,
     tmPrepared' = tmPrepared,
     msgs' = msgs,
+    lastAction' = [rm, "is told to commit"],
   }
 
   // The TM tells an RM to abort: RMRcvAbortMsg(rm)
@@ -110,6 +120,7 @@ module TwoPhaseSpec {
     tmState' = tmState,
     tmPrepared' = tmPrepared,
     msgs' = msgs,
+    lastAction' = [rm, "is told to abort"],
   }
 
   // TPNext. It needs no "finished" step like the one in TCommit.qnt, because an
