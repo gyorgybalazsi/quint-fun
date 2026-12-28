@@ -11,6 +11,8 @@ with messages:
 Spec: [`specs/TwoPhase.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/main/specs/TwoPhase.qnt), after Lamport's
 [`TwoPhase.tla`](https://github.com/tlaplus/Examples/blob/master/specifications/transaction_commit/TwoPhase.tla)
 
+Video: [Lecture 6, Two-Phase Commit](https://lamport.azurewebsites.net/video/video6.html)
+
 ## The model
 
 Next to the states of the RMs, there are three variables: the state of the TM (`tmState`), the RMs
@@ -105,6 +107,9 @@ one. The property says that every step here is either a step that transaction co
 that leaves the states of the RMs alone, such as sending a message. So whatever holds for the states
 of the RMs in transaction commit holds here too, including that no RM aborts while another commits.
 `just check TwoPhase` verifies it.
+
+Lamport explains what it means for one spec to implement another in Lecture 8, Implementation:
+[part 1](https://lamport.azurewebsites.net/video/video8a.html) and [part 2](https://lamport.azurewebsites.net/video/video8b.html).
 
 ## A run in which everyone commits
 

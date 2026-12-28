@@ -7,6 +7,8 @@ hold a part of it. Either all of them commit, or all of them abort. This is the
 Spec: [`specs/TCommit.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/main/specs/TCommit.qnt), after Lamport's
 [`TCommit.tla`](https://github.com/tlaplus/Examples/blob/master/specifications/transaction_commit/TCommit.tla)
 
+Video: [Lecture 5, Transaction Commit](https://lamport.azurewebsites.net/video/video5.html)
+
 ## The model
 
 `rmState` holds the state of each RM: working, prepared, committed or aborted. The two decisions are

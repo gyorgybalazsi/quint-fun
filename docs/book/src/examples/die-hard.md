@@ -6,6 +6,8 @@ to introduce writing and checking a spec.
 
 Spec: [`specs/DieHard.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/main/specs/DieHard.qnt)
 
+Video: [Lecture 4, Die Hard](https://lamport.azurewebsites.net/video/video4.html)
+
 ## The model
 
 The state is how much water each jug holds: `small` and `big`. The jugs have no markings, so there
