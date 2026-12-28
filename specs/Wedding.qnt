@@ -23,20 +23,25 @@ module WeddingSpec {
   // What each participant believes about the wedding (TCommit: rmState)
   var belief: str -> Belief
 
+  // What just happened, as a list of words, so that a run shows its steps
+  var lastAction: List[str]
+
   // Nobody has backed out, and nobody is still unsure
   val canCommit = PARTICIPANTS.forall(p => belief.get(p).in(Set(Prepared, Committed)))
 
   // Nobody believes they are married yet
   val notCommitted = PARTICIPANTS.forall(p => belief.get(p) != Committed)
 
-  action init = {
-    belief' = PARTICIPANTS.mapBy(_ => Unsure)
+  action init = all {
+    belief' = PARTICIPANTS.mapBy(_ => Unsure),
+    lastAction' = ["start"],
   }
 
   // "I'm prepared."
   action prepare(p: str): bool = all {
     belief.get(p) == Unsure,
     belief' = belief.set(p, Prepared),
+    lastAction' = [p, "is prepared"],
   }
 
   // "You're now in a committed relationship."
@@ -44,6 +49,7 @@ module WeddingSpec {
     belief.get(p) == Prepared,
     canCommit,
     belief' = belief.set(p, Committed),
+    lastAction' = [p, "commits"],
   }
 
   // "No way!", or a valid objection after everyone said they were prepared
@@ -51,6 +57,7 @@ module WeddingSpec {
     belief.get(p).in(Set(Unsure, Prepared)),
     notCommitted,
     belief' = belief.set(p, Aborted),
+    lastAction' = [p, "backs out"],
   }
 
   val allCommitted = PARTICIPANTS.forall(p => belief.get(p) == Committed)
@@ -61,6 +68,7 @@ module WeddingSpec {
   action over = all {
     allCommitted or allAborted,
     belief' = belief,
+    lastAction' = ["the wedding is over"],
   }
 
   action step = {

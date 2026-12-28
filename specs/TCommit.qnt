@@ -96,5 +96,31 @@ module TCommitSpec {
 
 // Three resource managers
 module TCommit {
-  import TCommitSpec(RM = Set("r1", "r2", "r3")).*
+  import TCommitSpec(RM = Set("r1", "r2", "r3")) as Spec
+
+  // What just happened, as a list of words, so that a run shows its steps. It is
+  // not part of TCommitSpec, because TwoPhase.qnt, which implements that spec,
+  // would then have to describe its steps in the same words.
+  var lastAction: List[str]
+
+  action init = all {
+    Spec::init,
+    lastAction' = ["start"],
+  }
+
+  // The same steps as Spec::step, each with its description
+  action step = {
+    nondet rm = Spec::RM.oneOf()
+    any {
+      all { Spec::prepare(rm), lastAction' = [rm, "prepares"] },
+      all { Spec::decideCommit(rm), lastAction' = [rm, "commits"] },
+      all { Spec::decideAbort(rm), lastAction' = [rm, "aborts"] },
+      all { Spec::finished, lastAction' = ["the transaction is over"] },
+    }
+  }
+
+  val typeOK = Spec::typeOK
+  val consistent = Spec::consistent
+  val notAllCommitted = Spec::notAllCommitted
+  val notAllAborted = Spec::notAllAborted
 }
