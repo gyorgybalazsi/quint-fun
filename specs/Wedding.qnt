@@ -37,6 +37,7 @@ module WeddingSpec {
     lastAction' = ["start"],
   }
 
+  // ANCHOR: actions
   // "I'm prepared."
   action prepare(p: str): bool = all {
     belief.get(p) == Unsure,
@@ -59,6 +60,7 @@ module WeddingSpec {
     belief' = belief.set(p, Aborted),
     lastAction' = [p, "backs out"],
   }
+  // ANCHOR_END: actions
 
   val allCommitted = PARTICIPANTS.forall(p => belief.get(p) == Committed)
   val allAborted = PARTICIPANTS.forall(p => belief.get(p) == Aborted)
@@ -87,10 +89,12 @@ module WeddingSpec {
     PARTICIPANTS.forall(p => belief.get(p).in(Set(Unsure, Prepared, Committed, Aborted))),
   }
 
+  // ANCHOR: consistent
   // Safety invariant: no two participants disagree about the outcome (TCommit: TCConsistent)
   val consistent = PARTICIPANTS.forall(p => PARTICIPANTS.forall(q =>
     not(belief.get(p) == Aborted and belief.get(q) == Committed)
   ))
+  // ANCHOR_END: consistent
 
   // "Invariants" we want to violate, to find a wedding with each ending
   val notMarried = not(allCommitted)

@@ -1,0 +1,18 @@
+[book]
+title = "quint-fun"
+description = "Fun and serious examples from Leslie Lamport's TLA+ videos, and some beyond them, specified in Quint"
+authors = ["György Balázsi"]
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+git-repository-url = "https://github.com/gyorgybalazsi/quint-fun"
+edit-url-template = "https://github.com/gyorgybalazsi/quint-fun/edit/main/docs/book/{path}"
+default-theme = "light"
+preferred-dark-theme = "navy"
+
+[output.html.search]
+limit-results = 30

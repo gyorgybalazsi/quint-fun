@@ -24,3 +24,11 @@ simulate *args:
 
 # Typecheck, check and solve every spec
 all: typecheck check solve
+
+# Build the documentation book into docs/book/book, or `just docs serve` to preview it at http://localhost:3000 (needs `mdbook` 0.4)
+docs mode="build":
+    mdbook {{mode}} docs/book
+
+# Check that every relative Markdown link, and every link to this repository's main branch, names a tracked file
+check-links:
+    @nu scripts/check-doc-links.nu

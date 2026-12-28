@@ -1,3 +1,5 @@
 _apalache-out/
 states/
 *.itf.json
+# mdBook output (`just docs`)
+/docs/book/book/

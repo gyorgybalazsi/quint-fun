@@ -35,9 +35,11 @@ module TwoPhaseSpec {
   // The RMs from which the TM has received a PreparedMsg
   var tmPrepared: Set[str]
 
+  // ANCHOR: msgs
   // All messages ever sent. They are never removed, so a message can be received
   // late or more than once. A lost message is one that nobody ever receives.
   var msgs: Set[Message]
+  // ANCHOR_END: msgs
 
   // What just happened, as a list of words, so that a run shows its steps
   var lastAction: List[str]
@@ -51,6 +53,7 @@ module TwoPhaseSpec {
     lastAction' = ["start"],
   }
 
+  // ANCHOR: tmRcvPrepared
   // The TM learns that an RM is prepared: TMRcvPrepared(rm)
   action tmRcvPrepared(rm: str): bool = all {
     tmState == TMInit,
@@ -61,7 +64,9 @@ module TwoPhaseSpec {
     msgs' = msgs,
     lastAction' = ["TM learns that", rm, "is prepared"],
   }
+  // ANCHOR_END: tmRcvPrepared
 
+  // ANCHOR: tmCommit
   // The TM commits the transaction, once every RM is prepared: TMCommit
   action tmCommit = all {
     tmState == TMInit,
@@ -72,6 +77,7 @@ module TwoPhaseSpec {
     tmPrepared' = tmPrepared,
     lastAction' = ["TM decides to commit"],
   }
+  // ANCHOR_END: tmCommit
 
   // The TM spontaneously aborts the transaction: TMAbort
   action tmAbort = all {
@@ -103,6 +109,7 @@ module TwoPhaseSpec {
     lastAction' = [rm, "chooses to abort"],
   }
 
+  // ANCHOR: rmRcvCommitMsg
   // The TM tells an RM to commit: RMRcvCommitMsg(rm)
   action rmRcvCommitMsg(rm: str): bool = all {
     msgs.contains(CommitMsg),
@@ -112,6 +119,7 @@ module TwoPhaseSpec {
     msgs' = msgs,
     lastAction' = [rm, "is told to commit"],
   }
+  // ANCHOR_END: rmRcvCommitMsg
 
   // The TM tells an RM to abort: RMRcvAbortMsg(rm)
   action rmRcvAbortMsg(rm: str): bool = all {
@@ -149,11 +157,13 @@ module TwoPhaseSpec {
   // Safety invariant: no two RMs have reached conflicting decisions
   val consistent = TC::consistent
 
+  // ANCHOR: implements
   // Two-phase commit implements transaction commit (THEOREM TPSpec => TC!TCSpec):
   // every step is a step of TCommit, or leaves the states of the RMs alone. The
   // other half of the theorem, that both specs start with all RMs working, is
   // plain from their init actions.
   temporal implementsTCommit = always(TC::step.orKeep(TC::rmState))
+  // ANCHOR_END: implements
 
   // "Invariants" we want to violate, to find a run with each outcome
   val notAllCommitted = TC::notAllCommitted

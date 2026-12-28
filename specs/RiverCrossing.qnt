@@ -11,6 +11,7 @@ module RiverCrossing {
   // strings, so this is a list of words.
   var lastAction: List[str]
 
+  // ANCHOR: isSafe
   // Helper: check if a riverbank has an unguarded predator/prey pair
   pure def isSafe(bankItems: Set[Item]): bool = {
     if (bankItems.contains("farmer")) {
@@ -20,6 +21,7 @@ module RiverCrossing {
       not(bankItems.contains("goat") and bankItems.contains("cabbage"))
     }
   }
+  // ANCHOR_END: isSafe
 
   // Safety invariant: both banks must always remain safe
   val alwaysSafe = isSafe(banks.get("left")) and isSafe(banks.get("right"))
@@ -32,6 +34,7 @@ module RiverCrossing {
     lastAction' = ["start"],
   }
 
+  // ANCHOR: crossRiver
   // Helper action to move the farmer (and optionally one passenger) src -> dst
   action crossRiver(src: Bank, dst: Bank): bool = {
     val currentBank = banks.get(src)
@@ -51,6 +54,7 @@ module RiverCrossing {
       }
     }
   }
+  // ANCHOR_END: crossRiver
 
   action step = any {
     crossRiver("left", "right"),
