@@ -35,15 +35,36 @@ are used.
 `solve` uses Apalache and stops at 20 steps unless you pass `--max-steps`.
 `check` uses TLC and needs a finite state space.
 
+`solve` and `simulate` print what is done in each step, and the state it leads to:
+
+    $ just solve DieHard
+    Solving DieHard for notSolved ...
+    ✓ DieHard solved in 6 steps
+    ╭───┬─────────────────────┬─────┬───────╮
+    │ # │       action        │ big │ small │
+    ├───┼─────────────────────┼─────┼───────┤
+    │ 0 │ start               │ 0   │ 0     │
+    │ 1 │ fill big            │ 5   │ 0     │
+    │ 2 │ pour big into small │ 2   │ 3     │
+    │ 3 │ empty small         │ 2   │ 0     │
+    │ 4 │ pour big into small │ 0   │ 2     │
+    │ 5 │ fill big            │ 5   │ 2     │
+    │ 6 │ pour big into small │ 4   │ 3     │
+    ╰───┴─────────────────────┴─────┴───────╯
+
+A spec can have several goals: `Wedding`, `TCommit` and `TwoPhase` print one run
+in which everyone commits and one in which everyone aborts. `ModernWedding`, the
+wedding with seven participants, is only checked, because solving it takes too long.
+
 ## Adding a spec
 
 1. Write `specs/Name.qnt` containing `module Name` with `init` and `step`.
 2. Add `Name` to [specs/specs.nuon](specs/specs.nuon) with its invariants, and any
-   `temporal` properties, such as that it implements another spec. For a puzzle,
-   also add `goals`: invariants such as `notSolved` that say the puzzle
-   is not solved yet, so that the model checker's counterexample is a solution.
-   Give a puzzle a `var lastAction` that each action sets to a description of
-   the step; the solution table shows it in its `action` column. If another spec
-   implements this one, keep `lastAction` in a module of its own, as in
-   [TCommit](specs/TCommit.qnt).
-   If the file holds several modules, add one entry per module and set `file`.
+   `temporal` properties, such as that it implements another spec. If the file
+   holds several modules, add one entry per module and set `file`.
+3. For a puzzle, also add `goals`: invariants such as `notSolved` that say the
+   puzzle is not solved yet, so that the model checker's counterexample is a
+   solution.
+4. To show what is done in each step, add a `var lastAction` that every action
+   sets, either to a string or to a list of words. If another spec implements this
+   one, keep `lastAction` in a module of its own, as in [TCommit](specs/TCommit.qnt).

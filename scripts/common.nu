@@ -75,9 +75,44 @@ export def --wrapped find-counterexample [...args: string] {
     $states
 }
 
-# Turn the states of an ITF trace into a table with one row per state.
+# Turn the states of an ITF trace into a table with one row per state. If it is
+# too wide for the terminal, stack the entries of maps and sets in their cells,
+# and break long actions between words.
 # https://apalache-mc.org/docs/adr/015adr-trace.html
 export def trace-table []: list -> table {
+    let states = $in
+    let table = $states | trace-rows
+    let columns = (term size).columns
+    # Without a terminal the size is 0, and Nushell prints 80 columns.
+    let available = if $columns == 0 { 80 } else { $columns }
+    if ($table | printed-width) <= $available { return $table }
+    let stacked = $states | trace-rows --stacked
+    let excess = ($stacked | printed-width) - $available
+    if $excess <= 0 or "action" not-in ($stacked | columns) { return $stacked }
+    let widest = $stacked | get action | each { str length --grapheme-clusters } | math max
+    $stacked | update action {|row| $row.action | wrap-words ([($widest - $excess) 10] | math max) }
+}
+
+# Break a text between words into lines of at most the given width.
+def wrap-words [width: int]: string -> string {
+    split row " " | reduce {|word, text|
+        let line = $"($text | lines | last) ($word)"
+        if ($line | str length --grapheme-clusters) <= $width { $"($text) ($word)" } else { $"($text)\n($word)" }
+    }
+}
+
+# How many columns a table takes when printed without wrapping its cells
+def printed-width []: table -> int {
+    let table = $in
+    let widths = $table | columns | each {|name|
+        $table | get $name | append $name | each { into string | lines | append "" | str length --grapheme-clusters } | flatten | math max
+    }
+    let index = $table | length | $in - 1 | into string | str length
+    # Each column has a space on both sides and a border on its left.
+    ($widths | append $index | each {|w| $w + 3 } | math sum) + 1
+}
+
+def trace-rows [--stacked]: list -> table {
     $in | each { describe-action } | each {|state|
         $state
         | reject --optional "#meta" "mbt::nondetPicks"
@@ -89,6 +124,12 @@ export def trace-table []: list -> table {
             }
             if $var.name == "mbt::actionTaken" {
                 [{ name: action, value: $var.value }]
+            } else if $stacked and ("#map" in (columns-of $var.value)) {
+                let entries = $var.value | get "#map" | each {|kv| $"(show $kv.0): (show $kv.1)" }
+                [{ name: $var.name, value: ($entries | str join "\n") }]
+            } else if $stacked and ("#set" in (columns-of $var.value)) {
+                let elements = $var.value | get "#set" | each {|v| show $v } | sort
+                [{ name: $var.name, value: (if ($elements | is-empty) { "{}" } else { $elements | str join "\n" }) }]
             } else if ("#map" in (columns-of $var.value)) {
                 # One column per key reads better than a whole map in a cell.
                 $var.value | get "#map" | each {|kv|
