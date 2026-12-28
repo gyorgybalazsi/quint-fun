@@ -4,12 +4,27 @@
 #   temporal:   must hold in every behavior                 (just check)
 #   goals:      "not solved yet" invariants, whose violation
 #               is a solution; leave it out if none         (just solve)
+#   endings:    for a spec that is not a puzzle, what a run
+#               that violates each goal ends with
 {
   DieHard: { invariants: [typeOK], goals: [notSolved] }
   RiverCrossing: { invariants: [alwaysSafe], goals: [notSolved] }
-  Wedding: { invariants: [typeOK, consistent], goals: [notMarried, notCalledOff] }
+  Wedding: {
+    invariants: [typeOK, consistent]
+    goals: [notMarried, notCalledOff]
+    endings: { notMarried: "everyone is married", notCalledOff: "the wedding is called off" }
+  }
   # No goals: solving for seven participants takes Apalache too long
   ModernWedding: { file: Wedding.qnt, invariants: [typeOK, consistent] }
-  TCommit: { invariants: [typeOK, consistent], goals: [notAllCommitted, notAllAborted] }
-  TwoPhase: { invariants: [typeOK, consistent], temporal: [implementsTCommit], goals: [notAllCommitted, notAllAborted] }
+  TCommit: {
+    invariants: [typeOK, consistent]
+    goals: [notAllCommitted, notAllAborted]
+    endings: { notAllCommitted: "everyone has committed", notAllAborted: "everyone has aborted" }
+  }
+  TwoPhase: {
+    invariants: [typeOK, consistent]
+    temporal: [implementsTCommit]
+    goals: [notAllCommitted, notAllAborted]
+    endings: { notAllCommitted: "everyone has committed", notAllAborted: "everyone has aborted" }
+  }
 }

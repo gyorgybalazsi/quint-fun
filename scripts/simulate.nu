@@ -21,7 +21,6 @@ def main [
         if $states == null {
             fail $"($p.name): no solution for ($p.goal) in ($max_samples) random runs"
         }
-        print $"(ansi green)✓(ansi reset) ($p.name) solved in (($states | length) - 1) steps"
-        print ($states | trace-table)
+        print-solution $p $states
     }
 }

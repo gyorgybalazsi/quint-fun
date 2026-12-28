@@ -9,13 +9,12 @@ def main [
     --max-steps: int = 20 # give up on solutions longer than this
 ] {
     for p in (select-puzzles $spec $goal) {
-        print $"Solving ($p.name) for ($p.goal) ..."
+        print (if $p.ending == null { $"Solving ($p.name) for ($p.goal) ..." } else { $"Looking for a shortest run of ($p.name): ($p.ending) ..." })
         let states = (find-counterexample verify $p.file --main $p.name ...(server-args)
             --invariant $p.goal --max-steps ($max_steps | into string))
         if $states == null {
             fail $"($p.name) has no solution for ($p.goal) within ($max_steps) steps"
         }
-        print $"(ansi green)✓(ansi reset) ($p.name) solved in (($states | length) - 1) steps"
-        print ($states | trace-table)
+        print-solution $p $states
     }
 }
