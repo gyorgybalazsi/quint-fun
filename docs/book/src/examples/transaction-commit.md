@@ -9,6 +9,9 @@ Spec: [`specs/TCommit.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/main
 
 Video: [Lecture 5, Transaction Commit](https://lamport.azurewebsites.net/video/video5.html)
 
+Run it: `just solve TCommit` and `just check TCommit`, or run `just pick` and choose the action and
+`TCommit` from the menus.
+
 ## The model
 
 `rmState` holds the state of each RM: working, prepared, committed or aborted. The two decisions are

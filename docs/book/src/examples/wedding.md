@@ -9,6 +9,9 @@ Spec: [`specs/Wedding.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/main
 
 Video: [Lecture 5, Transaction Commit](https://lamport.azurewebsites.net/video/video5.html)
 
+Run it: `just solve Wedding` and `just check Wedding`, or run `just pick` and choose the action and
+`Wedding` from the menus.
+
 ## The model
 
 The spec says **what** a wedding achieves, not **how**. The minister is part of the how, so there is
@@ -38,8 +41,9 @@ Nobody has backed out while somebody else is committed:
 {{#include ../../../../specs/Wedding.qnt:consistent}}
 ```
 
-`just check` verifies this in every reachable state, for the two participants of `Wedding` and the
-seven of `ModernWedding`, Lamport's "really modern wedding".
+`just check Wedding` verifies this in every reachable state for two participants, and
+`just check ModernWedding` for the seven of Lamport's "really modern wedding". Both are also in the
+menus of `just pick`.
 
 ## Both endings are possible
 

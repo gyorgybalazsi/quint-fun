@@ -8,6 +8,9 @@ Spec: [`specs/DieHard.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/main
 
 Video: [Lecture 4, Die Hard](https://lamport.azurewebsites.net/video/video4.html)
 
+Run it: `just solve DieHard` and `just check DieHard`, or run `just pick` and choose the action and
+`DieHard` from the menus.
+
 ## The model
 
 The state is how much water each jug holds: `small` and `big`. The jugs have no markings, so there
