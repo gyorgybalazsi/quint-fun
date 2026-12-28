@@ -1,6 +1,7 @@
 # One entry per runnable module, keyed by the module name.
 #   file:       file in specs/, if it is not <module>.qnt
 #   invariants: must hold in every reachable state          (just check)
+#   temporal:   must hold in every behavior                 (just check)
 #   goals:      "not solved yet" invariants, whose violation
 #               is a solution; leave it out if none         (just solve)
 {
@@ -10,4 +11,5 @@
   # No goals: solving for seven participants takes Apalache too long
   ModernWedding: { file: Wedding.qnt, invariants: [typeOK, consistent] }
   TCommit: { invariants: [typeOK, consistent], goals: [notAllCommitted, notAllAborted] }
+  TwoPhase: { invariants: [typeOK, consistent], temporal: [implementsTCommit], goals: [notAllCommitted, notAllAborted] }
 }

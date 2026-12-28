@@ -6,7 +6,7 @@ default:
 typecheck spec="":
     @nu scripts/typecheck.nu {{spec}}
 
-# Check invariants in every reachable state with TLC, e.g. `just check DieHard`
+# Check invariants and temporal properties in every reachable state with TLC, e.g. `just check DieHard`
 check spec="":
     @nu scripts/check.nu {{spec}}
 

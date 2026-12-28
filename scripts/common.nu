@@ -10,6 +10,7 @@ export def select-specs [name?: string]: nothing -> table {
             name: $s.name
             file: ($ROOT | path join specs ($s.config.file? | default $"($s.name).qnt"))
             invariants: ($s.config.invariants? | default [])
+            temporal: ($s.config.temporal? | default [])
             goals: ($s.config.goals? | default [])
         } }
     if ($name | is-empty) { return $specs }
