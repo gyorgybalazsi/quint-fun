@@ -3,6 +3,9 @@
 Fun and serious examples from Leslie Lamport's TLA+ videos, and some beyond
 them, specified in [Quint](https://quint-lang.org).
 
+**Documentation:** [the quint-fun book](https://gyorgybalazsi.github.io/quint-fun/)
+explains each example and how the checker solves puzzles.
+
 | Spec | What it is | Shortest solution |
 | --- | --- | --- |
 | [DieHard](specs/DieHard.qnt) | Measure 4 gallons with a 3 and a 5 gallon jug | 6 steps |
@@ -59,9 +62,9 @@ the search takes too long.
 
 ## Documentation
 
-[The quint-fun book](docs/book/src/SUMMARY.md) explains each example and how the
-checker solves puzzles. To add an example, follow
-[Adding a spec](docs/book/src/guide/adding-a-spec.md).
+The source of [the book](https://gyorgybalazsi.github.io/quint-fun/) is in
+[`docs/book/src/`](docs/book/src/SUMMARY.md). To add an example, follow
+[Adding a spec](https://gyorgybalazsi.github.io/quint-fun/guide/adding-a-spec.html).
 
     just docs serve       # preview the book at http://localhost:3000 (needs mdBook 0.4)
     just check-links      # check the links in the Markdown files
