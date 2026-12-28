@@ -9,6 +9,7 @@ them, specified in [Quint](https://quint-lang.org).
 | [RiverCrossing](specs/RiverCrossing.qnt) | Ferry the wolf, the goat and the cabbage across | 7 crossings |
 | [Wedding](specs/Wedding.qnt) | Get everyone to agree on being married, or on calling it off (Lamport's introduction to transaction commit) | 4 steps to marry, 2 to call it off |
 | [TCommit](specs/TCommit.qnt) | Transaction commit: resource managers all commit or all abort (Lamport's TCommit) | 6 steps to commit, 3 to abort |
+| [TwoPhase](specs/TwoPhase.qnt) | Two-phase commit: a transaction manager gets the resource managers to agree by exchanging messages (Lamport's TwoPhase, which implements TCommit) | 10 steps to commit, 3 to abort |
 
 ## Setup
 
@@ -27,7 +28,7 @@ are used.
     just pick             # choose what to do, and with which spec, from menus
     just solve            # find a shortest solution of every puzzle
     just solve DieHard    # ... or of one
-    just check            # check the invariants in every reachable state
+    just check            # check the properties in every reachable state
     just simulate DieHard # look for a solution by random simulation
     just all              # typecheck, check and solve everything
 
@@ -37,8 +38,9 @@ are used.
 ## Adding a spec
 
 1. Write `specs/Name.qnt` containing `module Name` with `init` and `step`.
-2. Add `Name` to [specs/specs.nuon](specs/specs.nuon) with its invariants. For a
-   puzzle, also add `goals`: invariants such as `notSolved` that say the puzzle
+2. Add `Name` to [specs/specs.nuon](specs/specs.nuon) with its invariants, and any
+   `temporal` properties, such as that it implements another spec. For a puzzle,
+   also add `goals`: invariants such as `notSolved` that say the puzzle
    is not solved yet, so that the model checker's counterexample is a solution.
    Give a puzzle a `var lastAction` that each action sets to a description of
    the step; the solution table shows it in its `action` column.
