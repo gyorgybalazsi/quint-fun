@@ -33,6 +33,6 @@ Quint downloads the model checkers the first time they are used.
 
 1. Write `specs/Name.qnt` containing `module Name` with `init` and `step`.
 2. Add `Name` to [specs/specs.nuon](specs/specs.nuon) with its invariants. For a
-   puzzle, also add a `goal`: an invariant such as `notSolved` that says the
-   puzzle is not solved yet, so that the model checker's counterexample is the
-   solution.
+   puzzle, also add `goals`: invariants such as `notSolved` that say the puzzle
+   is not solved yet, so that the model checker's counterexample is a solution.
+   If the file holds several modules, add one entry per module and set `file`.

@@ -1,8 +1,9 @@
-# One entry per spec. The key is both the module name and the file name.
+# One entry per runnable module, keyed by the module name.
+#   file:       file in specs/, if it is not <module>.qnt
 #   invariants: must hold in every reachable state          (just check)
-#   goal:       "not solved yet" invariant, whose violation
-#               is the solution; leave it out if none       (just solve)
+#   goals:      "not solved yet" invariants, whose violation
+#               is a solution; leave it out if none         (just solve)
 {
-  DieHard: { invariants: [typeOK], goal: notSolved }
-  RiverCrossing: { invariants: [alwaysSafe], goal: notSolved }
+  DieHard: { invariants: [typeOK], goals: [notSolved] }
+  RiverCrossing: { invariants: [alwaysSafe], goals: [notSolved] }
 }

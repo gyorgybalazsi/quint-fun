@@ -9,7 +9,7 @@ def main [spec?: string] {
             continue
         }
         let names = $s.invariants | str join ", "
-        let result = run-quint verify $s.file --backend tlc --invariants ...$s.invariants
+        let result = run-quint verify $s.file --main $s.name --backend tlc ...(server-args) --invariants ...$s.invariants
         if $result.exit_code != 0 {
             print $result.stdout
             fail $"($s.name): checking ($names) failed\n($result.stderr)"

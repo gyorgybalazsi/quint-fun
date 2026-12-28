@@ -8,9 +8,9 @@ export def select-specs [name?: string]: nothing -> table {
         | transpose name config
         | each {|s| {
             name: $s.name
-            file: ($ROOT | path join specs $"($s.name).qnt")
+            file: ($ROOT | path join specs ($s.config.file? | default $"($s.name).qnt"))
             invariants: ($s.config.invariants? | default [])
-            goal: $s.config.goal?
+            goals: ($s.config.goals? | default [])
         } }
     if ($name | is-empty) { return $specs }
     let found = $specs | where name == $name
@@ -20,9 +20,14 @@ export def select-specs [name?: string]: nothing -> table {
     $found
 }
 
-# The specs that have a solution to look for.
-export def select-puzzles [name?: string]: nothing -> table {
-    let puzzles = select-specs $name | where goal != null
+# The solutions to look for, one row per spec and goal. Naming a goal, which can
+# be any invariant of the module, replaces the goals listed in specs.nuon.
+export def select-puzzles [name?: string, goal?: string]: nothing -> table {
+    if $goal != null and ($name | is-empty) { fail "--goal needs a spec name" }
+    let puzzles = select-specs $name
+        | update goals {|s| if $goal == null { $s.goals } else { [$goal] } }
+        | flatten goals
+        | rename --column { goals: goal }
     if ($puzzles | is-empty) { fail "No goal to solve for: see specs/specs.nuon" }
     $puzzles
 }
@@ -36,6 +41,12 @@ export def fail [message: string] {
 export def --wrapped run-quint [...args: string]: nothing -> record {
     cd $ROOT
     ^quint ...$args | complete
+}
+
+# `quint verify` starts an Apalache server. Giving each run its own port lets
+# several of them run at the same time.
+export def server-args []: nothing -> list<string> {
+    [--server-endpoint $"localhost:(port)"]
 }
 
 # Run Quint so that it writes a counterexample trace, and return its states,
