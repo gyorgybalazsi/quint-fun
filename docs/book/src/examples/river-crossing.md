@@ -7,6 +7,9 @@ This one is not from the video course.
 
 Spec: [`specs/RiverCrossing.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/main/specs/RiverCrossing.qnt)
 
+Run it: `just solve RiverCrossing` and `just check RiverCrossing`, or run `just pick` and choose the action and
+`RiverCrossing` from the menus.
+
 ## The model
 
 The state is one map, `banks`, from each bank to the set of those who are on it. A bank is safe if

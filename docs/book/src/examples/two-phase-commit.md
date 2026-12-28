@@ -13,6 +13,9 @@ Spec: [`specs/TwoPhase.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/mai
 
 Video: [Lecture 6, Two-Phase Commit](https://lamport.azurewebsites.net/video/video6.html)
 
+Run it: `just solve TwoPhase` and `just check TwoPhase`, or run `just pick` and choose the action and
+`TwoPhase` from the menus.
+
 ## The model
 
 Next to the states of the RMs, there are three variables: the state of the TM (`tmState`), the RMs
