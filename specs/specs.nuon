@@ -9,4 +9,5 @@
   Wedding: { invariants: [typeOK, consistent], goals: [notMarried, notCalledOff] }
   # No goals: solving for seven participants takes Apalache too long
   ModernWedding: { file: Wedding.qnt, invariants: [typeOK, consistent] }
+  TCommit: { invariants: [typeOK, consistent], goals: [notAllCommitted, notAllAborted] }
 }
