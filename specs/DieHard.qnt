@@ -10,8 +10,10 @@ module DieHard {
     big >= 0 and big <= 5,
   }
 
+  // ANCHOR: goal
   // "Invariant" we want to violate to find the solution
   val notSolved = big != 4
+  // ANCHOR_END: goal
 
   action init = all {
     small' = 0,
@@ -57,6 +59,7 @@ module DieHard {
     }
   }
 
+  // ANCHOR: bigToSmall
   action bigToSmall = {
     val poured = small + big
     all {
@@ -70,7 +73,9 @@ module DieHard {
       },
     }
   }
+  // ANCHOR_END: bigToSmall
 
+  // ANCHOR: step
   action step = any {
     fillSmall,
     fillBig,
@@ -79,4 +84,5 @@ module DieHard {
     smallToBig,
     bigToSmall,
   }
+  // ANCHOR_END: step
 }

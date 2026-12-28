@@ -57,16 +57,11 @@ shortest run to each possible ending: everyone commits, or everyone aborts.
 `ModernWedding`, the wedding with seven participants, is only checked, because
 the search takes too long.
 
-## Adding a spec
+## Documentation
 
-1. Write `specs/Name.qnt` containing `module Name` with `init` and `step`.
-2. Add `Name` to [specs/specs.nuon](specs/specs.nuon) with its invariants, and any
-   `temporal` properties, such as that it implements another spec. If the file
-   holds several modules, add one entry per module and set `file`.
-3. For a puzzle, also add `goals`: invariants such as `notSolved` that say the
-   puzzle is not solved yet, so that the model checker's counterexample is a
-   solution. If the spec is not a puzzle, describe in `endings` what such a run
-   ends with, as for `Wedding`.
-4. To show what is done in each step, add a `var lastAction` that every action
-   sets, either to a string or to a list of words. If another spec implements this
-   one, keep `lastAction` in a module of its own, as in [TCommit](specs/TCommit.qnt).
+[The quint-fun book](docs/book/src/SUMMARY.md) explains each example and how the
+checker solves puzzles. To add an example, follow
+[Adding a spec](docs/book/src/guide/adding-a-spec.md).
+
+    just docs serve       # preview the book at http://localhost:3000 (needs mdBook 0.4)
+    just check-links      # check the links in the Markdown files

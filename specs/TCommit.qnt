@@ -42,6 +42,7 @@ module TCommitSpec {
     rmState' = rmState.set(rm, Prepared),
   }
 
+  // ANCHOR: decide
   // First disjunct of Decide(rm)
   action decideCommit(rm: str): bool = all {
     rmState.get(rm) == Prepared,
@@ -55,6 +56,7 @@ module TCommitSpec {
     notCommitted,
     rmState' = rmState.set(rm, Aborted),
   }
+  // ANCHOR_END: decide
 
   val allCommitted = RM.forall(rm => rmState.get(rm) == Committed)
   val allAborted = RM.forall(rm => rmState.get(rm) == Aborted)
@@ -95,6 +97,7 @@ module TCommitSpec {
 }
 
 // Three resource managers
+// ANCHOR: wrapper
 module TCommit {
   import TCommitSpec(RM = Set("r1", "r2", "r3")) as Spec
 
@@ -118,6 +121,7 @@ module TCommit {
       all { Spec::finished, lastAction' = ["the transaction is over"] },
     }
   }
+// ANCHOR_END: wrapper
 
   val typeOK = Spec::typeOK
   val consistent = Spec::consistent
