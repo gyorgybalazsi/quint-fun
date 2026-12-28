@@ -37,10 +37,17 @@ export def fail [message: string] {
     exit 1
 }
 
-# Run Quint from the repo root and capture its output.
+# Run Quint from the repo root and capture its output. Quint asks for Node in its
+# first line, so run it with Bun explicitly if that is installed.
 export def --wrapped run-quint [...args: string]: nothing -> record {
+    let quint = which quint | get path | get 0?
+    if $quint == null { fail "Quint is not installed: see the README" }
     cd $ROOT
-    ^quint ...$args | complete
+    if (which bun | is-not-empty) {
+        ^bun --bun $quint ...$args | complete
+    } else {
+        ^quint ...$args | complete
+    }
 }
 
 # `quint verify` starts an Apalache server. Giving each run its own port lets
