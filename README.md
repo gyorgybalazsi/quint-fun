@@ -38,4 +38,6 @@ are used.
 2. Add `Name` to [specs/specs.nuon](specs/specs.nuon) with its invariants. For a
    puzzle, also add `goals`: invariants such as `notSolved` that say the puzzle
    is not solved yet, so that the model checker's counterexample is a solution.
+   Give a puzzle a `var lastAction` that each action sets to a description of
+   the step; the solution table shows it in its `action` column.
    If the file holds several modules, add one entry per module and set `file`.

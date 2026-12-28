@@ -1,6 +1,8 @@
 module DieHard {
   var small: int
   var big: int
+  // What we just did, so that a solution shows its moves
+  var lastAction: str
 
   // Type invariant
   val typeOK = all {
@@ -14,47 +16,58 @@ module DieHard {
   action init = all {
     small' = 0,
     big' = 0,
+    lastAction' = "start",
   }
 
   action fillSmall = all {
     small' = 3,
     big' = big,
+    lastAction' = "fill small",
   }
 
   action fillBig = all {
     big' = 5,
     small' = small,
+    lastAction' = "fill big",
   }
 
   action emptySmall = all {
     small' = 0,
     big' = big,
+    lastAction' = "empty small",
   }
 
   action emptyBig = all {
     big' = 0,
     small' = small,
+    lastAction' = "empty big",
   }
 
   action smallToBig = {
     val poured = small + big
-    if (poured <= 5) all {
-      small' = 0,
-      big' = poured,
-    } else all {
-      small' = poured - 5,
-      big' = 5,
+    all {
+      lastAction' = "pour small into big",
+      if (poured <= 5) all {
+        small' = 0,
+        big' = poured,
+      } else all {
+        small' = poured - 5,
+        big' = 5,
+      },
     }
   }
 
   action bigToSmall = {
     val poured = small + big
-    if (poured <= 3) all {
-      big' = 0,
-      small' = poured,
-    } else all {
-      big' = poured - 3,
-      small' = 3,
+    all {
+      lastAction' = "pour big into small",
+      if (poured <= 3) all {
+        big' = 0,
+        small' = poured,
+      } else all {
+        big' = poured - 3,
+        small' = 3,
+      },
     }
   }
 

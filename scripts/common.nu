@@ -77,7 +77,7 @@ export def --wrapped find-counterexample [...args: string] {
 # Turn the states of an ITF trace into a table with one row per state.
 # https://apalache-mc.org/docs/adr/015adr-trace.html
 export def trace-table []: list -> table {
-    $in | each {|state|
+    $in | each { describe-action } | each {|state|
         $state
         | reject --optional "#meta" "mbt::nondetPicks"
         | transpose name value
@@ -97,6 +97,17 @@ export def trace-table []: list -> table {
         | reduce --fold {} {|cell, row| $row | insert $cell.name $cell.value }
         | move --first ...(if "mbt::actionTaken" in $state { [action] } else { [] })
     }
+}
+
+# A spec can describe its latest step in a variable `lastAction`, as a string or
+# a list of words. Show that instead of the action name that `quint run --mbt`
+# reports; `quint verify` reports none.
+def describe-action []: record -> record {
+    let state = $in
+    let column = $state | columns | where {|c| ($c | split row "::" | last) == "lastAction" } | get 0?
+    if $column == null { return $state }
+    let action = [($state | get $column)] | flatten | str join " "
+    $state | reject $column | upsert "mbt::actionTaken" $action
 }
 
 def columns-of [value: any]: nothing -> list<string> {
