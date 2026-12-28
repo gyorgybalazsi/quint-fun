@@ -13,9 +13,11 @@ them, specified in [Quint](https://quint-lang.org).
 You need [Just](https://just.systems), [Nushell](https://www.nushell.sh),
 Java 21 or later, and Quint:
 
-    npm install -g @informalsystems/quint
+    bun add -g @informalsystems/quint   # or: npm install -g @informalsystems/quint
 
-Quint downloads the model checkers the first time they are used.
+The recipes run Quint with [Bun](https://bun.sh) if it is installed, and with
+Node otherwise. Quint downloads the model checkers the first time they
+are used.
 
 ## Usage
 
