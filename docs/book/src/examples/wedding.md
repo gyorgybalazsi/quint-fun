@@ -7,6 +7,8 @@ the wedding, an analogy due to Jim Gray, to introduce
 
 Spec: [`specs/Wedding.qnt`](https://github.com/gyorgybalazsi/quint-fun/blob/main/specs/Wedding.qnt)
 
+Video: [Lecture 5, Transaction Commit](https://lamport.azurewebsites.net/video/video5.html)
+
 ## The model
 
 The spec says **what** a wedding achieves, not **how**. The minister is part of the how, so there is
