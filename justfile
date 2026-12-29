@@ -10,6 +10,10 @@ typecheck spec="":
 check spec="":
     @nu scripts/check.nu {{spec}}
 
+# Check that an invariant is inductive with Apalache, e.g. `just induct TeachingConcurrency --candidate firstGuess`
+induct *args:
+    @nu scripts/induct.nu {{args}}
+
 # Find a shortest solution with Apalache, e.g. `just solve DieHard --max-steps 10`
 solve *args:
     @nu scripts/solve.nu {{args}}
@@ -22,8 +26,8 @@ pick:
 simulate *args:
     @nu scripts/simulate.nu {{args}}
 
-# Typecheck, check and solve every spec
-all: typecheck check solve
+# Typecheck, check, induct and solve every spec
+all: typecheck check induct solve
 
 # Build the documentation book into docs/book/book, or `just docs serve` to preview it at http://localhost:3000 (needs `mdbook` 0.4)
 docs mode="build":

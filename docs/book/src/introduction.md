@@ -18,9 +18,10 @@ steps that lead to a state where the property fails.
 | [A wedding](examples/wedding.md) | Get everyone to agree on being married, or on calling it off | [Lecture 5](https://lamport.azurewebsites.net/video/video5.html) |
 | [Transaction commit](examples/transaction-commit.md) | Get several databases to all commit, or all abort | [Lecture 5](https://lamport.azurewebsites.net/video/video5.html) |
 | [Two-phase commit](examples/two-phase-commit.md) | Do the same when they can only exchange messages | [Lecture 6](https://lamport.azurewebsites.net/video/video6.html) |
+| [An inductive invariant](examples/teaching-concurrency.md) | Answer the question that Lamport asks in "Teaching Concurrency" | not from the course |
 
-The first two are puzzles. The last three tell one story, each a step closer to a real protocol, so
-read them in order.
+The first two are puzzles. The next three tell one story, each a step closer to a real protocol, so
+read them in order. The last one is about why an invariant holds.
 
 ## Where to start
 
