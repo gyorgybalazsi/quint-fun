@@ -3,6 +3,10 @@
 Fun and serious examples from Leslie Lamport's TLA+ videos, and some beyond
 them, specified in [Quint](https://quint-lang.org).
 
+Not every example is from the video series: `RiverCrossing` is a classic puzzle,
+and `TeachingConcurrency` is from Lamport's paper
+[Teaching Concurrency](https://lamport.azurewebsites.net/pubs/teaching-concurrency.pdf).
+
 **Documentation:** [the quint-fun book](https://gyorgybalazsi.github.io/quint-fun/)
 explains each example and how the checker solves puzzles.
 
