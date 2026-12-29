@@ -13,6 +13,7 @@ export def select-specs [name?: string]: nothing -> table {
             temporal: ($s.config.temporal? | default [])
             goals: ($s.config.goals? | default [])
             endings: ($s.config.endings? | default {})
+            induction: $s.config.induction?
         } }
     if ($name | is-empty) { return $specs }
     let found = $specs | where name == $name
@@ -32,9 +33,16 @@ export def select-puzzles [name?: string, goal?: string]: nothing -> table {
         | flatten goals
         | rename --column { goals: goal }
         | insert ending {|p| $p.endings | get --optional $p.goal }
-        | reject endings
+        | reject endings induction
     if ($puzzles | is-empty) { fail "No goal to solve for: see specs/specs.nuon" }
     $puzzles
+}
+
+# The specs that have an inductive invariant to check.
+export def select-inductive [name?: string]: nothing -> table {
+    let specs = select-specs $name | where induction != null
+    if ($specs | is-empty) { fail "No inductive invariant to check: see specs/specs.nuon" }
+    $specs
 }
 
 # Print the run that was found for a row of select-puzzles.

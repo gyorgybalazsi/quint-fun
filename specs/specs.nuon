@@ -6,6 +6,9 @@
 #               is a solution; leave it out if none         (just solve)
 #   endings:    for a spec that is not a puzzle, what a run
 #               that violates each goal ends with
+#   induction:  an inductive invariant (`candidate`), the
+#               invariants it must imply (`implies`), and the
+#               module to check it in, if it is another one (just induct)
 {
   DieHard: { invariants: [typeOK], goals: [notSolved] }
   RiverCrossing: { invariants: [alwaysSafe], goals: [notSolved] }
@@ -26,5 +29,11 @@
     temporal: [implementsTCommit]
     goals: [notAllCommitted, notAllAborted]
     endings: { notAllCommitted: "everyone has committed", notAllAborted: "everyone has aborted" }
+  }
+  TeachingConcurrency: {
+    invariants: [typeOK, xIsSet, someoneReadsOne]
+    goals: [notAllDone]
+    endings: { notAllDone: "every process has stopped" }
+    induction: { module: TeachingConcurrency3, candidate: indInv, implies: [someoneReadsOne] }
   }
 }

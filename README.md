@@ -13,6 +13,7 @@ explains each example and how the checker solves puzzles.
 | [Wedding](specs/Wedding.qnt) | Get everyone to agree on being married, or on calling it off (Lamport's introduction to transaction commit) | 4 steps to marry, 2 to call it off |
 | [TCommit](specs/TCommit.qnt) | Transaction commit: resource managers all commit or all abort (Lamport's TCommit) | 6 steps to commit, 3 to abort |
 | [TwoPhase](specs/TwoPhase.qnt) | Two-phase commit: a transaction manager gets the resource managers to agree by exchanging messages (Lamport's TwoPhase, which implements TCommit) | 10 steps to commit, 3 to abort |
+| [TeachingConcurrency](specs/TeachingConcurrency.qnt) | N processes that each set one variable and read another: the inductive invariant that Lamport asks for in "Teaching Concurrency" | 6 steps to stop |
 
 ## Setup
 
@@ -32,8 +33,9 @@ are used.
     just solve            # find a shortest solution of every puzzle
     just solve DieHard    # ... or of one
     just check            # check the properties in every reachable state
+    just induct           # check that the inductive invariants are inductive
     just simulate DieHard # look for a solution by random simulation
-    just all              # typecheck, check and solve everything
+    just all              # typecheck, check, induct and solve everything
 
 `solve` uses Apalache and stops at 20 steps unless you pass `--max-steps`.
 `check` uses TLC and needs a finite state space.
@@ -55,8 +57,9 @@ are used.
     │ 6 │ pour big into small │ 4   │ 3     │
     ╰───┴─────────────────────┴─────┴───────╯
 
-`Wedding`, `TCommit` and `TwoPhase` are not puzzles. For them, `solve` finds a
-shortest run to each possible ending: everyone commits, or everyone aborts.
+`Wedding`, `TCommit`, `TwoPhase` and `TeachingConcurrency` are not puzzles. For
+them, `solve` finds a shortest run to each possible ending, such as everyone
+commits, or everyone aborts.
 `ModernWedding`, the wedding with seven participants, is only checked, because
 the search takes too long.
 

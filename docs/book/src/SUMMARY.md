@@ -19,3 +19,7 @@
 - [A wedding](examples/wedding.md)
 - [Transaction commit](examples/transaction-commit.md)
 - [Two-phase commit](examples/two-phase-commit.md)
+
+# Invariants
+
+- [An inductive invariant](examples/teaching-concurrency.md)

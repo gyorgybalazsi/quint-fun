@@ -7,10 +7,11 @@
 3. For a puzzle, also add `goals`: invariants such as `notSolved` that say the puzzle is not solved
    yet, so that the checker's counterexample is a solution. If the spec is not a puzzle, describe in
    `endings` what such a run ends with, as for `Wedding`.
-4. To show what is done in each step, add a `var lastAction` that every action sets, either to a
+4. If the spec has an inductive invariant, name it in `induction`, as for `TeachingConcurrency`.
+5. To show what is done in each step, add a `var lastAction` that every action sets, either to a
    string or to a list of words. If another spec implements this one, keep `lastAction` in a module
    of its own, as in [Transaction commit](../examples/transaction-commit.md#the-tcommit-module).
-5. Add a chapter to this book, under `docs/book/src/examples/`, and list it in `SUMMARY.md`. To
+6. Add a chapter to this book, under `docs/book/src/examples/`, and list it in `SUMMARY.md`. To
    quote the spec, put `// ANCHOR: name` and `// ANCHOR_END: name` around the part and include it, so
    that the book cannot drift from the spec.
 
