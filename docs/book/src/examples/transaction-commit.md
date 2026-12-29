@@ -42,7 +42,10 @@ At the start every RM is working. Each action is taken by one RM and changes the
 Committed and aborted are final. Once one RM has committed, all the others are prepared or committed,
 and committing is all that is left for them. Once one RM has aborted, no other RM can commit.
 
-## A run in which everyone commits
+## Both endings are possible
+
+One run of `just solve TCommit` searches for both endings, one after the other: first everyone has
+committed, then everyone has aborted. It prints a table for each.
 
 ```text
 $ just solve TCommit
@@ -52,13 +55,23 @@ Looking for a shortest run of TCommit: everyone has committed ...
 │ # │   action    │ rmState[r1] │ rmState[r2] │ rmState[r3] │
 ├───┼─────────────┼─────────────┼─────────────┼─────────────┤
 │ 0 │ start       │ Working     │ Working     │ Working     │
-│ 1 │ r3 prepares │ Working     │ Working     │ Prepared    │
-│ 2 │ r1 prepares │ Prepared    │ Working     │ Prepared    │
-│ 3 │ r2 prepares │ Prepared    │ Prepared    │ Prepared    │
+│ 1 │ r2 prepares │ Working     │ Prepared    │ Working     │
+│ 2 │ r3 prepares │ Working     │ Prepared    │ Prepared    │
+│ 3 │ r1 prepares │ Prepared    │ Prepared    │ Prepared    │
 │ 4 │ r1 commits  │ Committed   │ Prepared    │ Prepared    │
 │ 5 │ r3 commits  │ Committed   │ Prepared    │ Committed   │
 │ 6 │ r2 commits  │ Committed   │ Committed   │ Committed   │
 ╰───┴─────────────┴─────────────┴─────────────┴─────────────╯
+Looking for a shortest run of TCommit: everyone has aborted ...
+✓ TCommit can reach this ending in 3 steps: everyone has aborted
+╭───┬───────────┬─────────────┬─────────────┬─────────────╮
+│ # │  action   │ rmState[r1] │ rmState[r2] │ rmState[r3] │
+├───┼───────────┼─────────────┼─────────────┼─────────────┤
+│ 0 │ start     │ Working     │ Working     │ Working     │
+│ 1 │ r3 aborts │ Working     │ Working     │ Aborted     │
+│ 2 │ r1 aborts │ Aborted     │ Working     │ Aborted     │
+│ 3 │ r2 aborts │ Aborted     │ Aborted     │ Aborted     │
+╰───┴───────────┴─────────────┴─────────────┴─────────────╯
 ```
 
 ## The TCommit module

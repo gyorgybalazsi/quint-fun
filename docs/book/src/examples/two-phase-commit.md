@@ -146,7 +146,10 @@ of the RMs in transaction commit holds here too, including that no RM aborts whi
 Lamport explains what it means for one spec to implement another in Lecture 8, Implementation:
 [part 1](https://lamport.azurewebsites.net/video/video8a.html) and [part 2](https://lamport.azurewebsites.net/video/video8b.html).
 
-## A run in which everyone commits
+## Both endings are possible
+
+One run of `just solve TwoPhase` searches for both endings, one after the other: first everyone has
+committed, then everyone has aborted. It prints a table for each.
 
 ```text
 $ just solve TwoPhase
@@ -158,20 +161,20 @@ Looking for a shortest run of TwoPhase: everyone has committed ...
 │  0 │ start      │ r1: Working   │ {}              │ {}         │ TMInit      │
 │    │            │ r2: Working   │                 │            │             │
 │    │            │ r3: Working   │                 │            │             │
-│  1 │ r2         │ r1: Working   │ PreparedMsg(r2) │ {}         │ TMInit      │
-│    │ prepares   │ r2: Prepared  │                 │            │             │
+│  1 │ r1         │ r1: Prepared  │ PreparedMsg(r1) │ {}         │ TMInit      │
+│    │ prepares   │ r2: Working   │                 │            │             │
 │    │            │ r3: Working   │                 │            │             │
-│  2 │ r1         │ r1: Prepared  │ PreparedMsg(r1) │ {}         │ TMInit      │
+│  2 │ r2         │ r1: Prepared  │ PreparedMsg(r1) │ {}         │ TMInit      │
 │    │ prepares   │ r2: Prepared  │ PreparedMsg(r2) │            │             │
 │    │            │ r3: Working   │                 │            │             │
-│  3 │ TM learns  │ r1: Prepared  │ PreparedMsg(r1) │ r1         │ TMInit      │
-│    │ that r1 is │ r2: Prepared  │ PreparedMsg(r2) │            │             │
-│    │ prepared   │ r3: Working   │                 │            │             │
-│  4 │ r3         │ r1: Prepared  │ PreparedMsg(r1) │ r1         │ TMInit      │
+│  3 │ r3         │ r1: Prepared  │ PreparedMsg(r1) │ {}         │ TMInit      │
 │    │ prepares   │ r2: Prepared  │ PreparedMsg(r2) │            │             │
 │    │            │ r3: Prepared  │ PreparedMsg(r3) │            │             │
+│  4 │ TM learns  │ r1: Prepared  │ PreparedMsg(r1) │ r2         │ TMInit      │
+│    │ that r2 is │ r2: Prepared  │ PreparedMsg(r2) │            │             │
+│    │ prepared   │ r3: Prepared  │ PreparedMsg(r3) │            │             │
 │  5 │ TM learns  │ r1: Prepared  │ PreparedMsg(r1) │ r1         │ TMInit      │
-│    │ that r2 is │ r2: Prepared  │ PreparedMsg(r2) │ r2         │             │
+│    │ that r1 is │ r2: Prepared  │ PreparedMsg(r2) │ r2         │             │
 │    │ prepared   │ r3: Prepared  │ PreparedMsg(r3) │            │             │
 │  6 │ TM learns  │ r1: Prepared  │ PreparedMsg(r1) │ r1         │ TMInit      │
 │    │ that r3 is │ r2: Prepared  │ PreparedMsg(r2) │ r2         │             │
@@ -184,13 +187,31 @@ Looking for a shortest run of TwoPhase: everyone has committed ...
 │    │ to commit  │ r2: Committed │ PreparedMsg(r1) │ r2         │             │
 │    │            │ r3: Prepared  │ PreparedMsg(r2) │ r3         │             │
 │    │            │               │ PreparedMsg(r3) │            │             │
-│  9 │ r3 is told │ r1: Prepared  │ CommitMsg       │ r1         │ TMCommitted │
+│  9 │ r1 is told │ r1: Committed │ CommitMsg       │ r1         │ TMCommitted │
 │    │ to commit  │ r2: Committed │ PreparedMsg(r1) │ r2         │             │
-│    │            │ r3: Committed │ PreparedMsg(r2) │ r3         │             │
+│    │            │ r3: Prepared  │ PreparedMsg(r2) │ r3         │             │
 │    │            │               │ PreparedMsg(r3) │            │             │
-│ 10 │ r1 is told │ r1: Committed │ CommitMsg       │ r1         │ TMCommitted │
+│ 10 │ r3 is told │ r1: Committed │ CommitMsg       │ r1         │ TMCommitted │
 │    │ to commit  │ r2: Committed │ PreparedMsg(r1) │ r2         │             │
 │    │            │ r3: Committed │ PreparedMsg(r2) │ r3         │             │
 │    │            │               │ PreparedMsg(r3) │            │             │
 ╰────┴────────────┴───────────────┴─────────────────┴────────────┴─────────────╯
+Looking for a shortest run of TwoPhase: everyone has aborted ...
+✓ TwoPhase can reach this ending in 3 steps: everyone has aborted
+╭───┬─────────────────────┬─────────────┬──────┬────────────┬─────────╮
+│ # │       action        │   rmState   │ msgs │ tmPrepared │ tmState │
+├───┼─────────────────────┼─────────────┼──────┼────────────┼─────────┤
+│ 0 │ start               │ r1: Working │ {}   │ {}         │ TMInit  │
+│   │                     │ r2: Working │      │            │         │
+│   │                     │ r3: Working │      │            │         │
+│ 1 │ r1 chooses to abort │ r1: Aborted │ {}   │ {}         │ TMInit  │
+│   │                     │ r2: Working │      │            │         │
+│   │                     │ r3: Working │      │            │         │
+│ 2 │ r2 chooses to abort │ r1: Aborted │ {}   │ {}         │ TMInit  │
+│   │                     │ r2: Aborted │      │            │         │
+│   │                     │ r3: Working │      │            │         │
+│ 3 │ r3 chooses to abort │ r1: Aborted │ {}   │ {}         │ TMInit  │
+│   │                     │ r2: Aborted │      │            │         │
+│   │                     │ r3: Aborted │      │            │         │
+╰───┴─────────────────────┴─────────────┴──────┴────────────┴─────────╯
 ```
