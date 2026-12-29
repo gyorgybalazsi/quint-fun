@@ -65,6 +65,9 @@ menus of `just pick`.
 
 ## Both endings are possible
 
+One run of `just solve Wedding` searches for both endings, one after the other: first everyone is
+married, then the wedding is called off. It prints a table for each.
+
 ```text
 $ just solve Wedding
 Looking for a shortest run of Wedding: everyone is married ...
@@ -78,10 +81,6 @@ Looking for a shortest run of Wedding: everyone is married ...
 │ 3 │ Anne commits      │ Committed    │ Prepared      │
 │ 4 │ Henry commits     │ Committed    │ Committed     │
 ╰───┴───────────────────┴──────────────┴───────────────╯
-```
-
-```text
-$ just solve Wedding
 Looking for a shortest run of Wedding: the wedding is called off ...
 ✓ Wedding can reach this ending in 2 steps: the wedding is called off
 ╭───┬─────────────────┬──────────────┬───────────────╮
