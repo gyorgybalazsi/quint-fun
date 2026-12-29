@@ -66,6 +66,27 @@ all three. Here `Inv` is the formula we are looking for, and `I` is Lamport's pr
 "Any state" includes states that the system never reaches. The checker knows nothing about the past
 of a state, only what the invariant says about it.
 
+## Why look for one
+
+If a checker can test the property directly, why look for a stronger formula first? Because it removes
+the limit on how far the checker can look:
+
+| Way of checking | What it looks at | Its limit |
+|---|---|---|
+| Bounded checking with Apalache | Every run up to a number of steps | Says nothing about longer runs |
+| Exploring with TLC, as in `just check` | Every reachable state | No step limit, but the states must be finite and few enough to visit |
+| An inductive invariant, as in `just induct` | One step from any state that satisfies the invariant | You have to find the invariant |
+
+One step is enough because the steps chain together. The invariant is true at the start, so it is true
+after one step, so it is true after two, and so on, however long the run is.
+
+This example is too small to need that: every run is over after six steps, and there are only 86
+reachable states. It matters for systems that run for a long time or forever, or that have too many
+states to visit. What remains fixed is the size of the model. The result holds for the number of
+processes that was checked, not for every number.
+
+The other benefit is the one Lamport cares about: the invariant tells you why the system works.
+
 ## The first guess
 
 The Quint post suggests starting from the types of the variables and the property we want:
@@ -125,9 +146,7 @@ already 1.
 
 ## Which processes this covers
 
-`just check` visits all 86 reachable states of three processes. `just induct` does not explore the
-reachable states at all. It looks at a single step from any state that satisfies the invariant, so it
-covers runs of any length. It still needs a fixed number of processes, also three here. The
+Both `just check` and `just induct` need a fixed number of processes, which is three here. The
 argument above does not depend on the number, and works for any N.
 
 Lamport's note on [checking inductive invariance](https://lamport.azurewebsites.net/tla/inductive-invariant.pdf)
