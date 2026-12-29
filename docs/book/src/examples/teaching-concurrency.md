@@ -51,10 +51,17 @@ started reads a 0, so not every `y[i]` has to end up as 1.
 ## What inductive means
 
 An invariant is true in every state that the system can reach. An **inductive** invariant also
-explains why:
+explains why. In [Using TLC to Check Inductive
+Invariance](https://lamport.azurewebsites.net/tla/inductive-invariant.pdf), Lamport gives three
+conditions for using a formula `Inv` to prove that a property `I` is an invariant:
 
-1. It is true at the start.
-2. A step from *any* state in which it is true leads to a state in which it is true.
+1. `Inv` is true at the start.
+2. A step from *any* state in which `Inv` is true leads to a state in which `Inv` is true.
+3. `I` is true in every state in which `Inv` is true.
+
+The first two make `Inv` inductive, and the third carries the result over to `I`. `just induct` checks
+all three. Here `Inv` is the formula we are looking for, and `I` is Lamport's property,
+`someoneReadsOne`.
 
 "Any state" includes states that the system never reaches. The checker knows nothing about the past
 of a state, only what the invariant says about it.
@@ -122,6 +129,13 @@ already 1.
 reachable states at all. It looks at a single step from any state that satisfies the invariant, so it
 covers runs of any length. It still needs a fixed number of processes, also three here. The
 argument above does not depend on the number, and works for any N.
+
+Lamport's note on [checking inductive invariance](https://lamport.azurewebsites.net/tla/inductive-invariant.pdf)
+is about doing the same with TLC, which has to list every state that fits the types before it can
+take a step. For larger models he samples those states at random, which can find mistakes but not
+rule them out. This example does not need that. Three processes have only 1,728 such states, and
+`just induct` uses Apalache, which hands the question to a constraint solver instead of listing the
+states.
 
 To try another number, change `N = 3` in the module `TeachingConcurrency3`, at the end of the spec.
 That module leaves out the descriptions of the steps that `TeachingConcurrency` adds, because the
