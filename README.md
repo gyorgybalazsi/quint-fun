@@ -4,8 +4,10 @@ Fun and serious examples from Leslie Lamport's TLA+ videos, and some beyond
 them, specified in [Quint](https://quint-lang.org).
 
 Not every example is from the video series: `RiverCrossing` is a classic puzzle,
-and `TeachingConcurrency` is from Lamport's paper
-[Teaching Concurrency](https://lamport.azurewebsites.net/pubs/teaching-concurrency.pdf).
+and two are from Lamport's papers: `TeachingConcurrency` from
+[Teaching Concurrency](https://lamport.azurewebsites.net/pubs/teaching-concurrency.pdf), and
+`LogicalClocks` from [Time, Clocks, and the Ordering of Events in a Distributed
+System](https://lamport.azurewebsites.net/pubs/time-clocks.pdf).
 
 **Documentation:** [the quint-fun book](https://gyorgybalazsi.github.io/quint-fun/)
 explains each example and how the checker solves puzzles.
@@ -18,6 +20,7 @@ explains each example and how the checker solves puzzles.
 | [TCommit](specs/TCommit.qnt) | Transaction commit: resource managers all commit or all abort (Lamport's TCommit) | 6 steps to commit, 3 to abort |
 | [TwoPhase](specs/TwoPhase.qnt) | Two-phase commit: a transaction manager gets the resource managers to agree by exchanging messages (Lamport's TwoPhase, which implements TCommit) | 10 steps to commit, 3 to abort |
 | [TeachingConcurrency](specs/TeachingConcurrency.qnt) | N processes that each set one variable and read another: the inductive invariant that Lamport asks for in "Teaching Concurrency" | 6 steps to stop |
+| [LogicalClocks](specs/LogicalClocks.qnt) | Lamport's logical clocks, which order the events of a distributed system, and the inductive invariant behind them | 2 steps until a message makes a clock jump, 3 until an earlier timestamp does not mean "happened before" |
 
 ## Setup
 
@@ -61,8 +64,8 @@ are used.
     │ 6 │ pour big into small │ 4   │ 3     │
     ╰───┴─────────────────────┴─────┴───────╯
 
-`Wedding`, `TCommit`, `TwoPhase` and `TeachingConcurrency` are not puzzles. For
-them, `solve` finds a shortest run to each possible ending, such as everyone
+`Wedding`, `TCommit`, `TwoPhase`, `TeachingConcurrency` and `LogicalClocks` are
+not puzzles. For them, `solve` finds a shortest run to each possible ending, such as everyone
 commits, or everyone aborts.
 `ModernWedding`, the wedding with seven participants, is only checked, because
 the search takes too long.

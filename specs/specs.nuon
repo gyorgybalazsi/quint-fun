@@ -36,4 +36,13 @@
     endings: { notAllDone: "every process has stopped" }
     induction: { module: TeachingConcurrency3, candidate: indInv, implies: [someoneReadsOne] }
   }
+  LogicalClocks: {
+    invariants: [typeOK, onlyPastEvents, clockIsLatest, clockCondition, processOrder, partialOrder, totallyOrdered]
+    goals: [noClockJumps, converseHolds]
+    endings: {
+      noClockJumps: "a message has made a clock jump"
+      converseHolds: "an event has an earlier timestamp than one that it did not happen before"
+    }
+    induction: { module: LogicalClocksInductive, candidate: indInv, implies: [clockCondition, partialOrder, totallyOrdered] }
+  }
 }
