@@ -27,6 +27,7 @@ participant who takes it could know:
 |---|---|---|---|
 | Two-phase commit | `rmRcvCommitMsg(rm)` | A message sent to that RM | Yes |
 | Two-phase commit | `tmCommit` | The transaction manager's own state and list | Yes |
+| Logical clocks | `receive(m)` | The receiver's own clock and the timestamp on the message | Yes |
 | Transaction commit | `decideCommit(rm)` | The states of all the RMs | No |
 
 The last row is not a mistake. [Transaction commit](../examples/transaction-commit.md) says what

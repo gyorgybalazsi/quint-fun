@@ -19,9 +19,11 @@ steps that lead to a state where the property fails.
 | [Transaction commit](examples/transaction-commit.md) | Get several databases to all commit, or all abort | [Lecture 5](https://lamport.azurewebsites.net/video/video5.html) |
 | [Two-phase commit](examples/two-phase-commit.md) | Do the same when they can only exchange messages | [Lecture 6](https://lamport.azurewebsites.net/video/video6.html) |
 | [An inductive invariant](examples/teaching-concurrency.md) | Answer the question that Lamport asks in a paper | [Teaching Concurrency](https://lamport.azurewebsites.net/pubs/teaching-concurrency.pdf), not from the course |
+| [Logical clocks](examples/logical-clocks.md) | Order the events of a distributed system without a common clock | [Time, Clocks, and the Ordering of Events](https://lamport.azurewebsites.net/pubs/time-clocks.pdf), not from the course |
 
 The first two are puzzles. The next three tell one story, each a step closer to a real protocol, so
-read them in order. The last one is about why an invariant holds.
+read them in order. The last two are about why an
+invariant holds, so start with the simpler one, An inductive invariant.
 
 ## Where to start
 

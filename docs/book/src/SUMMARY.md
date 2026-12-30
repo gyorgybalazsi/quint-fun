@@ -23,3 +23,4 @@
 # Invariants
 
 - [An inductive invariant](examples/teaching-concurrency.md)
+- [Logical clocks](examples/logical-clocks.md)
